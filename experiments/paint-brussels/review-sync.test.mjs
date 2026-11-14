@@ -50,3 +50,14 @@ test('a missing server receipt is resent instead of hidden behind an old acknowl
   await sync.flush();assert.equal((await f.store.list(id)).length,1);assert.equal(sync.state().pending,0);
  }finally{await close(f,sync);}
 });
+
+test('paired medium choices restore offline without quarantining their own backup',async()=>{
+ const pool=fixture();pool.instrumentFiles={'medium-render.mjs':hash(6)};
+ for(const c of pool.candidates)Object.assign(c,{renderKind:'medium-program-v1',medium:'ink-wash',operatorSha256:hash(6)});
+ const storage=memoryStorage(),event=vote(pool,'medium-pair'),options={pool,storage,fetchImpl:async()=>{throw Error('Synthetic offline');},pollMs:100000};
+ const first=createReviewSync(options);try{await first.start();first.queue(event);await first.flush();}finally{first.stop();}
+ const restored=createReviewSync(options);try{
+  await restored.start();await restored.flush();assert.deepEqual(restored.localEvents(),[event]);
+  assert.equal(restored.state().failed,0);assert.equal(restored.state().pending,1);assert.equal(restored.recovery().length,0);
+ }finally{restored.stop();}
+});

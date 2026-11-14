@@ -700,6 +700,137 @@ All browser writes go to an isolated temporary ledger; files under
 feedback or training data. The actual source pools, earlier failed trials and
 owner judgments remain unchanged.
 
+## Image-edit complement pilot
+
+The owner asked to test image editing for missing material character and depth.
+The predeclared comparison uses the same three transfer subjects and keeps the
+selected edge-led code paintings unchanged:
+
+1. **Code only:** original JS program and exact source render.
+2. **Code → Qwen:** finish that composition with the original photo available as
+   a second reference for light/material/architectural grounding.
+3. **Photo → Qwen:** paint directly from the original photograph.
+
+The two edited routes share the material/light brief, paired per-subject seed,
+768px output size, model revision and eight-step Lightning LoRA. They differ in
+inputs and composition opportunities, so this is a practical pipeline comparison,
+not a controlled causal benchmark. NF4 quantization and eight-step distillation
+are quality limitations. More surface variation does not establish better painting
+or faithful shadows; the original remains a valid choice.
+
+`image-edit-colab.py` runs on a fresh owner-approved Colab L4 (six final edits,
+45-minute original-session watchdog, existing units only, no credit purchases).
+Only three photographs, three code rasters and the experiment code/metadata are
+uploaded. No Drive mount, private review notes, model training or style adoption.
+The worker pins model/LoRA/dependencies, records hardware and scheduler config,
+checks input/output hashes and writes a success sentinel only after all six edits.
+The host independently downloads/verifies results before assembly and stops the VM.
+
+**Observed limitation:** the corrected run still shows excessive all-over stippling/grain and, in places, changed lighting. These are not claimed improvements or a validated default finish. The low-bit, eight-step setup and prompt remain possible contributors; this pilot cannot establish that image editing in general is unsuitable.
+
+**Required conformance:** Qwen-Image-Edit-2511 needs actual `zero_cond_t` support.
+Diffusers0.36.0 silently ignored this model setting. That initial execution was
+invalidated and its outputs preserved separately, not counted as aesthetic evidence.
+The corrected worker pins0.37.0 and refuses inference unless the transformer's
+implemented flag is true; an offline regression tests the guard.
+
+`pool/image-edit-gallery.mjs` preserves the three original programs/pixels and
+assembles six **raster derivatives** with separate recipe hashes and input pins.
+Raster candidates have no fabricated program/operator hash. `/recipe.json` is a
+pinned download; `/program.js` does not exist for them. Canonical old review bytes
+and keys remain unchanged; recipe-based events use `brussels-image-edit-v2` so
+already-open older clients cannot consume unsupported future records. The normal
+private backend receives confirmed choices, with isolated TEMP-only browser tests.
+
+`pool/replay.mjs` distinguishes **three actual JS replays** from **six cached-raster,
+recipe and input-integrity checks**. It never invokes image inference or claims
+that JavaScript replays the finished rasters. Editing a source program would require
+a new separately labelled image-model finish. No model-output determinism across
+hardware is promised.
+
+**Local safety incident:** the AMD8060S Vulkan device was detected and the pinned
+native runtime started, but its first smoke run triggered global OOM alongside the
+resident35B language model despite a systemd memory scope and GPU budget. No image
+was produced. The affected user manager, desktop shell and embedding service were
+restored with owner approval. Local GPU retries are quarantined: the script now
+requires explicit exclusive-local confirmation and at least32GiB available; even
+that is not a guarantee that Vulkan allocations are safely contained. Do not unload
+other users' models, retry alongside the same memory load, or treat this as evidence
+that AMD is unsupported. The approved remote run leaves local inference alone.
+
+## Focused material-painter iteration
+
+The six-subject owner review selected only material-painter v2 on five subjects;
+Haerens received neither, with no reason supplied. The next authorized experiment
+focuses on that artist, rather than discarding the other notebooks or automatically
+retaining a style. Agent inspection identified fine parallel stroke veils across
+Haerens' facade; **this is a hypothesis to investigate, not the owner's explanation**.
+
+`pool/material-focus-plan.json` predeclares Haerens and two previously selected
+subjects (Lambin and VUB), plus two execution treatments: **form-led loaded paint**
+and **lost-and-found edges**. Both belong to **one proposed material-painter v3
+policy and the same persistent charter**. They are not new personas or two claimed
+successive improvements. Six paintings × initial/visual revision = **12 maximum
+native vision requests**. Raw human notes are not forwarded to the painter.
+
+```sh
+node experiments/paint-brussels/pool/material-focus.mjs prepare
+# Use the printed cache path with generate.mjs, as for the larger sample;
+# pass --activate false, the frozen plan/history/brief/revision-goal files.
+node experiments/paint-brussels/pool/organic-personas.mjs record <generated-pool-ID>
+node experiments/paint-brussels/pool/material-focus.mjs assemble <generated-pool-ID>
+node experiments/paint-brussels/pool/material-focus-browser.mjs <comparison-ID>
+node experiments/paint-brussels/pool/replay.mjs <comparison-ID>
+```
+
+Assembly adds **three byte-identical earlier-v2 references**, including the unselected
+Haerens, beside the six new paintings. All nine programs/pixels retain verified
+origin links; references do not imply owner endorsement. Generation and assembly
+do not activate a gallery. Existing receipts, earlier datasets, working checkpoints,
+retained pointers and the other two personas are preserved. Only material-painter's
+proposal advances to v3; neither a trial nor a shortlist automatically retains it.
+
+Treatment IDs are distinct from artist identity. The plan requires distinct displayed
+treatments and identical proposal/version/charter for repeated artist IDs; candidate
+treatment metadata must match its displayed style ID. The existing canonical event
+format is unchanged. Completion labels distinguish the treatments rather than
+reporting the same artist/version twice. The browser check uses an isolated TEMP
+ledger (synthetic, never owner or training data), tests both new treatments and an
+earlier reference, browsing without votes, offline recovery, append-only edits,
+phone layout, unchanged origins and no automatic pointer adoption.
+
+### Frozen-v3 transfer to three additional subjects
+
+After the owner selected form-led on all three focused subjects (co-selecting the
+old Lambin v2 and VUB edge-led alternatives), the next authorized round tests
+**Congres station, Saint Job's church and Ropsy Chaudron market**. These are new to
+the v3 treatments, not globally unseen photographs: all had earlier v2 trials.
+`pool/material-transfer-plan.json` fixes the subjects and visual-memory choices
+before generation.
+
+```sh
+node experiments/paint-brussels/pool/material-transfer.mjs
+# Generate from the printed frozen cache, --activate false, as above.
+# Then record, assemble, run material-focus-browser.mjs and replay.mjs.
+```
+
+The same proposed v3 rules, charter, treatment directions and version hashes are
+held fixed. Each treatment carries one verified, actually selected example across
+all new targets: Haerens form-led, and VUB edge-led. Co-selection on VUB does not
+rank edge-led over form-led. The painter is explicitly told these examples show
+DIFFERENT buildings: retain painting decisions, not geometry or literal palette.
+No raw human notes are forwarded. No global proposal, working or retained pointer
+is changed, and no new style version or weight training is created.
+
+There are six new paintings / maximum12 native vision requests, plus three
+byte-identical v2 references. `baselinePoolId` identifies the older six-subject v2
+portfolio separately from `parentPoolId`, which links to the immediately preceding
+three-subject v3 comparison. Thus the useful Lambin-v2 and VUB-edge alternatives
+remain accessible unchanged, rather than being overwritten by this transfer.
+Source selection rejects reused IDs, posts and photo bytes from the preceding v3
+comparison. The private cache pins selected-memory origins/receipt hashes, source
+bytes, direction text and every artist pointer for verification.
+
 ## Larger six-building persona sample
 
 On the owner's request for a bigger sample, `persona-sample-plan.json` preselects
@@ -754,3 +885,423 @@ reference photographs and feedback renders to the configured vision provider;
 browser preference choices are automatically delivered to this private server,
 not directly to model APIs. The repository has no blanket
 license for new code or artworks; the vendor's MIT license applies to its files.
+
+## Actual painting-medium loop
+
+`medium/run.mjs` compares genuine **p5.brush ink-and-wash** against the actual
+**claude-paint oil simulator**, from the same Ackermans photograph. Each has three
+additive stages; after each accepted render the vision agent sees its actual
+canvas and the original photograph before continuing. This is not Qwen image
+editing, a Canvas-2D imitation of oils, reinforcement learning or a claim that
+texture alone improves painting.
+
+The budget is six subscription requests plus at most two failed-chunk repairs.
+Rendering is offline and CPU-only, bounded to 1.5 GiB per render. No local GPU
+inference or Colab job starts. Each fresh immutable pool preserves the stages,
+commands, observations, failures and pinned instruments. Completion does not
+automatically replace the current gallery or retain a persona/style.
+
+The existing shortlist viewer provides arrows through the three stages, final
+stage by default, plain-text JavaScript/Lua downloads and automatic private
+review receipts. `medium/browser-check.mjs <pool-ID>` uses a temporary synthetic
+ledger; `pool/replay.mjs <pool-ID>` actually rerenders both media. See
+[`medium/PROVENANCE.md`](medium/PROVENANCE.md) for exact pins, build details,
+execution boundaries and the exploratory comparison's limitations.
+
+### One harness for verifiable painter loops
+
+Each earlier pipeline re-implemented its own setup and acceptance inline. `medium/loop.mjs`
+makes the repeatable part explicit: **set up one run, accept only verified attempts,
+re-verify it later without spending a call.** The model and the renderer are injected,
+so the entire loop is exercised offline by the test suite.
+
+A loop directory is self-contained and hash-pinned: the photograph, the painter
+toolchain (`brush.js`/`brush-container.mjs` for ink, `easel` for oils), the prompt
+guide, the brief, the stage directives and the request budget. Verification then
+checks, from bytes alone:
+
+- the photograph, guide and toolchain match their pins, and nothing unpinned sits alongside them;
+- every attempt's prompt is the exact prompt the recorded loop state produces, so prompt drift is detectable;
+- the program is the additive cumulative program and starts with the previous stage's bytes, so a "no clearing" rule is enforced rather than requested;
+- the render is a real 600×600 PNG whose decoded pixels are non-flat (exact mean absolute luminance deviation, no saturation on real paintings), the recorded contrast and changed-pixel figures match, and every stage after the first changes at least `minChangedFraction` of the canvas;
+- the visual-feedback chain (`previousRenderSha256`) is intact, rejected attempts keep their error but no painting, and the request budget was not exceeded.
+
+```sh
+# Offline first: see every loop and its measured outcome, then print the prompts a preset would send.
+node experiments/paint-brussels/medium/loop.mjs --list
+node experiments/paint-brussels/medium/loop.mjs --plan   ink-wash --stages 2
+# The presets carry the prompt corrections that real runs forced, so no text is copied by hand.
+node experiments/paint-brussels/medium/loop.mjs --setup  ink-wash --photo photo.jpg
+# Only these two spend subscription calls.
+node experiments/paint-brussels/medium/loop.mjs --run    ink-wash --photo photo.jpg
+node experiments/paint-brussels/medium/loop.mjs --resume local/paint-brussels/loops/<loop-ID>
+# Re-check a finished or paused loop with no model calls at all.
+node experiments/paint-brussels/medium/loop.mjs --verify local/paint-brussels/loops/<loop-ID>
+```
+
+Until 2026-11-14 the medium guide was **never in the prompt**: the builders read `loop.guide`
+from a manifest that only stored its hash, and `Array.join` turned the missing value into an
+empty string, so every painter worked without API documentation and verification confirmed the
+resulting prompt faithfully. Prompt template v6 now refuses to build without guide text; the
+prompts of the runs before it are still reproducible so their verification stays honest. After
+the fix, one two-stage run per medium covers 81.2% (ink) and 93.5% (oils) of the sheet, where
+the earlier ink runs stalled at 33–35% and oils never produced an accepted stage.
+
+`medium/prompts.mjs` owns the proven brief, medium guides and stage directives, and `loopSpec()`
+builds a spec from them; `medium/run.mjs` imports the same text, so a prompt fix reaches both and
+cannot drift. Prompt *shapes* are versioned in `medium/prompt-templates.mjs`, so a later change
+cannot quietly orphan the prompts stored in earlier loops: verification rebuilds the prompt from
+the shape each loop recorded. The oils preset also requires the easel engine guide, and the task
+is placed before that 61 KB reference — putting it after cost two attempts, answered in
+JavaScript and then in LÖVE Lua. Each correction below is now asserted by a test, because each one cost a real attempt.
+
+A spec file is still accepted, and the closed schema rejects anything that could hide unverified work:
+
+```json
+{"subject":{"id":"ackermans"},
+ "medium":"ink-wash",
+ "stages":3,
+ "brief":"Paint the actual Ets. Ackermans warehouse in the supplied photograph, not an invented Brussels facade.",
+ "guide":"The medium is standalone p5.brush 3.0.0. Global b is the engine. Return ONLY JSON {observation,plan,code}.",
+ "directives":["Broad masses and structural silhouette.","Distinctive facade rhythm and depth.","Only the corrections that matter; leave secondary areas unresolved."],
+ "minChangedFraction":0.01,
+ "requestsBudget":4,
+ "painter":{"id":"quiet-ink","voice":"Selective architectural ink with breathing paper."}}
+```
+
+A loop is resumable: accepted paint is re-read from disk and paid stages are never
+repeated. Two stages have been driven end to end through the real subscription
+model (3 requests: one rejected attempt on an invalid call, one accepted repair),
+then re-verified offline. The report also records **coverage** — how much of the
+sheet carries paint — and that measurement earned its place: three runs confined
+their whole composition to the upper-left 60% of both axes, the replay of the
+painter's own stage showed it multiplying every coordinate by 0.6, and correcting
+that one ambiguous sentence in the brief moved coverage from ~34% to 83.5% on the
+next run. The loop can therefore diagnose a painter from its own artifacts, not
+just accept or reject it. A stage that renders blank or barely moves the canvas is rejected and
+repaired once inside the budget, then the loop stops rather than accumulating
+"finished" stages that never painted.
+
+Measured against the two real three-stage medium chains on disk, consecutive
+stages changed 7.1%, 16.9%, 30.0% and 58.1% of the canvas, so the default 1% floor
+catches a stalled painter without rejecting a genuine late-stage accent; those
+same paintings measure contrast 31–39 against a floor of 1. A real sandboxed
+render of a previously accepted chunk was replayed through this harness and
+re-verified offline. Eleven offline tests cover acceptance, tampering, stall,
+blank canvases, repair, resume, budget, prompt determinism and the CLI. This is plumbing for
+iteration, **not** a new painting, a quality claim or evidence that iteration
+converges on better pictures.
+
+### Material apprenticeship, not a larger batch
+
+`medium/oil-study.mjs <original-medium-pool-ID>` adds a bounded material trial
+before repainting the same façade. A bristle-count-only test did not support the
+simple more-bristles remedy. A six-recipe actual oil sheet lets the painter inspect
+fluid/lean/stiff paint, softer filberts, a knife and loaded paint, then choose how
+to use them. Visible observations and choices persist alongside all three stages.
+
+`medium/compare-study.mjs <study-pool-ID>` preserves the earlier final byte-for-byte
+and creates a two-final comparison using the paired review page. Painting preference
+and building identity are answered separately and saved automatically. The sheet,
+notebook and all new stages remain inspectable through its details link. This is
+a practical whole-method comparison, **not** an isolated causal experiment or an
+announced aesthetic improvement. Material changes can still lose architecture.
+The full pins, protocol and falsification conditions are in `medium/PROVENANCE.md`.
+
+### Local correction with a pixel-containment gate
+
+`medium/local-repair.mjs <material-pool-ID>` addresses the remaining rounded-looking
+entrance without repainting the building. The agent sees actual full images and
+entrance crops, then issues bounded typed physical brush strokes. A trusted
+compiler clips them into a fourth Lua chunk after the byte-identical original
+program. This run used one subscription call and14 strokes:3,274 pixels changed,
+none outside the declared64×68px entrance envelope. No image-model finish or crop
+compositing is used. This is a local repair demonstration, not a style preference
+or a general claim of reliable self-correction.
+
+The paired review can toggle full paintings/entrance close-ups without recording
+votes or losing an unfinished answer. Commands, original/new Lua, pixel evidence
+and crop derivations are preserved. `medium/repair-browser-check.mjs <pool-ID>`
+checks the real workflow against a temporary synthetic ledger; `pool/replay.mjs`
+rerenders and independently verifies containment. Details: `medium/PROVENANCE.md`.
+
+### One voice, three compositions
+
+`medium/triptych.mjs` develops an ink-and-wash approach through Ackermans and
+Mettewie, reflects on both actual paintings, freezes its notebook, then interprets
+a third photograph withheld from that development. The first trio is **Near
+Enough to Enter**: nine cumulative painting stages and ten subscription calls,
+not three style presets or newly trained weights. The pale treatment and the
+intended sense of inhabitation remain artistic questions, not declared successes.
+
+`triptych.html?pool=<ID>` shows the three finals together. Optional original/study
+browsing does not vote. Eight explicit answers separate keepers, building identity,
+coherence and whether the series is worth showing. Owner/second-reader forms and
+receipts stay separate; labels are self-declared, not accounts or proof of two
+independent humans. Automatic backend saving and offline retries remain standard.
+No choice grants publication permission or starts training.
+
+`pool/replay.mjs` verifies the freeze boundary, actual model image contexts and all
+nine program renders; `medium/triptych-browser-check.mjs <ID>` exercises the real
+UI and separate-reader/offline flows against a temporary synthetic ledger. Exact
+protocol and limitations: `medium/PROVENANCE.md`.
+
+## Twenty-photo gentle-architecture pilot
+
+`medium/pilot.mjs` reuses **this site's existing paired review**, not a new gallery.
+The frozen plan selects 20 distinct buildings: 12 previously painted development
+subjects and eight evaluation buildings not previously painted in the inspected
+workshop records. This is building-level withholding, not a random benchmark or
+a claim that the foundation model has never seen them.
+
+Each photograph gets two treatments within the gentler F direction: **quiet
+masses** and **selective detail**. Both must retain the particular architecture;
+the F image supplies handling, not its geometry or palette. Each treatment gets
+an initial painting and one actual-render visual revision or execution repair:
+40 intended final candidates, 20 pairs, at most 80 subscription-backed requests,
+two jobs at a time. Rendering stays CPU-only, offline and resource-contained.
+Failed revisions remain recorded; a failed revision does not discard a usable
+initial painting. Completion is not an assertion of artistic quality.
+
+```sh
+# Uses the pinned local workshop JPEGs and owner archive; no photo downloads.
+# BRUSSELS_PHOTO_ARCHIVE can override the archive media/posts directory.
+node experiments/paint-brussels/medium/pilot.mjs prepare
+# Set the existing subscription model environment as for other medium studies.
+# Optional final argument 2 smoke-tests the first pair; omit it to finish/resume.
+node experiments/paint-brussels/medium/pilot.mjs run <printed-pool-ID> 2
+node experiments/paint-brussels/medium/pilot.mjs run <printed-pool-ID>
+# Open /taste.html?pool=<printed-pool-ID> on the existing private server.
+# After human review, export into a NEW directory, never over an earlier export:
+node experiments/paint-brussels/medium/pilot.mjs export <printed-pool-ID> <new-directory>
+```
+
+Preparation freezes the plan, photographs, F reference, instrument and brief.
+Resume verifies those bytes and the model identity; interrupted reserved requests
+are not silently billed again. A run never replaces `pools/current.json`, earlier
+paintings or human receipts. Evaluation originals are corresponding owner-export
+JPEGs matched to catalog posts, **not claimed byte-identical to Tumblr JPEGs**.
+
+Use the normal two answers: **which painting you prefer**, then **which better
+retains the building's character**. Add a note for the most important concrete
+failure: changed silhouette/openings, lost ornament, harsh glazing, noisy masonry,
+or something else you actually see. Both/neither, similar/unsure and pass remain
+valid; there is no need to manufacture a winner. Saving, original-photo inspection,
+earlier-choice edits and cross-device recovery use the existing review workflow.
+
+Exports preserve append-only human decisions separately from model self-critique,
+both revisions and execution failures. `development.jsonl` contains only reviewed
+development buildings; `evaluation.jsonl` marks every row `trainingEligible:false`.
+No notes or evaluation judgments feed generation, no weights are trained and no
+publication is triggered. Review the transfer results before deciding whether
+to expand to 100–200 photographs or invest in model training.
+
+`pilot.test.mjs` exercises split validation, bounded/resumable generation, failed
+revision retention, existing review receipts, independent taste/fidelity answers,
+append-only edits, export separation and refusal of changed policy/source bytes.
+
+First completed pilot: `pool-1794512591613-92038c9f` — 40 usable paintings and
+20 reviewable pairs from 80 requests. Eight attempts failed: four initial failures
+were repaired, and four failed revisions retained their usable initial paintings.
+[Review on the existing private site](http://100.116.127.30:48747/taste.html?pool=pool-1794512591613-92038c9f).
+All 20 pairs loaded in the short-phone browser check. Synthetic test votes used an
+isolated temporary ledger; no owner feedback or current-round pointer was changed.
+The pilot also exposed a paired-medium backup scanner mismatch; its version-1
+choices now restore without being quarantined, alongside existing version-2 picks.
+
+### Editorial choice before finishing
+
+`medium/editorial.mjs <triptych-pool-ID>` revisits the known Mettewie photograph,
+not a new held-out subject. The painter makes three independent composition/value
+studies, inspects their actual renders, critiques every alternative, selects one,
+and develops it twice. This run used three subscription calls (four was the cap).
+The earlier triptych final is copied unchanged into a separate paired comparison;
+the triptych itself is not replaced or silently edited.
+
+The paired page's details show all three studies and the painter's visible reasons
+for choosing/rejecting them. Preference and building identity stay separate, with
+automatic receipts and offline retries. The painter's selection is not owner
+approval or proof that more pigment makes better art. This comparison uses the
+ordinary personal paired-review flow, not the triptych's two-reader form.
+
+`pool/replay.mjs` verifies the parent, actual image contexts, comparative selection,
+three studies, intermediate development, final program and instrument probe.
+`medium/editorial-browser-check.mjs <pool-ID>` checks the real UI against a temporary
+synthetic ledger. Unrelated pilot work in the shared tree is left untouched.
+
+#### Contrasting-subject revisit
+
+The owner's first editorial review preferred the new Mettewie painting for both
+preference and building identity. That is one judgment on one building—not global
+style approval or evidence for a particular cause of improvement.
+
+The same routine can now select any bounded source ID from the original triptych:
+
+```sh
+node experiments/paint-brussels/medium/editorial.mjs <triptych-pool-ID> s-152390667214
+```
+
+This Euroclear revisit uses the same three-study / visual-selection / two-development
+sequence and retains the old final unchanged. Its source role is explicitly
+`known-subject-revisit`, preserving the earlier role as `priorRole`; the original
+triptych's withholding does not make a second painting of that photo held-out.
+No human judgments or raw notes enter the painter's prompts.
+
+#### The editorial set, viewed together
+
+After completing the same three-study process on Ackermans, the three editorial
+finals can be assembled without new inference:
+
+```sh
+node experiments/paint-brussels/medium/editorial-series.mjs \
+  <original-triptych-ID> <Ackermans-editorial-ID> <Mettewie-editorial-ID> <Euroclear-editorial-ID>
+```
+
+The triptych viewer presents these as an **Editorial set**, with their selected
+study, intermediate development and final available through the arrows. Programs
+and pixels are copied unchanged, with exact links to each source run. This is a
+collection of three known-subject revisits—not a new frozen/held-out trial. The
+original triptych stays available through its own link.
+
+Series judgments are new, explicit v3 reviews; the existing individual Mettewie
+preference is not converted into a keeper or coherence answer. Owner/second-reader
+forms remain separate self-labels, not authenticated accounts or proof of two
+independent people. Backend receipts and offline recovery remain automatic.
+
+#### Collection-level diagnosis before another repaint
+
+`medium/collection-critique.mjs <editorial-series-pool-ID>` makes one notebook-only
+subscription call with all three actual final paintings and all three photographs
+visible together. It includes the earlier working approach as an intention, not
+as evidence of success; it does not read human reviews or earlier selection
+rationales. It requests a comparative assessment, one weakest piece and a bounded
+revision proposal with preservation rules, costs and a visible success test.
+
+Inputs and response are saved under ignored `local/paint-brussels/collection-critiques/`.
+The report is **model self-critique, not independent human preference**. No program,
+pixel, policy, review, keeper status or current-pool pointer is changed. There is
+one request at most and no automatic repair/repaint. A malformed response remains
+saved with a failed audit instead of being silently retried.
+
+```sh
+node experiments/paint-brussels/medium/collection-critique.mjs --verify <critique-ID>
+```
+
+Verification makes no model call: it checks the six pinned source/final images,
+parent manifest, approach, prompt, response and exact report derivation.
+
+#### A contained skyline counterproposal — not an adopted improvement
+
+`medium/skyline-revision.mjs <editorial-series-ID> <verified-critique-ID>` tests an
+additive edit to Ackermans only. The current crop deliberately omitted the tower;
+restoring it is a competing composition, not a proven correction. The painter
+sees the photograph, current final and two unchanged companion paintings, then
+inspects the actual resulting edit in a second notebook-only call. The cap is
+three calls, allowing one failed painting repair; no automatic style/keeper update.
+
+Decoded RGBA pixels outside the top 250 rows must be exactly identical. The image
+is never clipped, patched or composited to force containment. Both paintings and
+all raw request/response artifacts remain available. `pool/replay.mjs` verifies
+inputs, original programme prefix, unchanged companions, pixel locality and exact
+rerenders. The host runs the reviewed source pixel checker, not arbitrary checker
+code from an artifact directory.
+
+The first test changed 6,118 upper-strip pixels, zero elsewhere, with two calls and
+no repairs. The painter's visual self-assessment **rejected** it: more identifiable
+skyline inventory did not establish convincing depth and cost the quieter crop.
+The paired review exposes that opinion in Details, but does not convert it into a
+human vote. The original three-piece set is unchanged and linked from the page.
+
+#### Whole-scene reframe after a rejected contained edit
+
+```sh
+node experiments/paint-brussels/medium/editorial.mjs \
+  <compiled-editorial-series-ID> ackermans <rejected-skyline-comparison-ID>
+```
+
+The optional final argument enables one bounded Ackermans reframe using the
+existing three-study → visual selection → two additive development routine.
+Its baseline is the current editorial final. The first call sees the actual
+rejected skyline edit and both unchanged companion finals; the companions stay
+visible during selection and refinement. The rejected assessment is model
+opinion, never human feedback. Policy-file lookup follows the actual parent
+series kind rather than inventing a new freeze.
+
+This is a fresh composition from blank: **no pixel-containment claim** applies to
+Ackermans. Its source, baseline, rejected edit/assessment and companion hashes are
+replay-checked. Three calls are planned, with the existing single extra-request
+allowance (four total); no training or automatic series/keeper adoption. Reviews
+remain ordinary taste/fidelity pairs, isolated in `brussels-reframe-v1` so older
+open editorial clients do not consume a context shape they cannot validate.
+
+#### Returning an edited work to the provisional collection
+
+The collection assembler accepts an editorial run whose direct parent is either
+the original triptych or an earlier compiled set from that exact triptych. It
+checks the actual direct-parent final and baseline bytes, not just a shared source
+name. Original photograph set/order, charter, working approach and painter model
+must agree; a new parent does not create a fresh held-out trial.
+
+The latest Ackermans reframe can therefore be viewed with the existing Mettewie
+and Euroclear, with **zero new painting/model calls** and byte-identical copied
+stages. The generated page links to the unchanged earlier editorial set. It is a
+provisional counterproposal collection, not a keeper/adoption decision, and old
+votes are never transferred. Its generation count covers the three selected child
+runs, not the complete cost of earlier discarded/rejected experiments.
+
+#### Fourth subject with the current three-work voice as context
+
+```sh
+node experiments/paint-brussels/medium/editorial.mjs \
+  <completed-development-pilot-ID> <development-source-ID> --voice <compiled-series-ID>
+```
+
+This reuses the editorial routine and paired review, not a new review system. The
+fixed older `quiet-masses` candidate is the baseline, including its actual saved
+revision; the current three-piece set supplies the working-policy file and three
+unchanged visual examples. The new subject must be absent from that set and must
+be a **development** subject in both source metadata and the hash-checked frozen
+pilot source plan. Protected evaluation subjects are rejected before generation.
+This is new to the current collection, NOT a held-out/foundation-novelty claim.
+
+Auditions receive six images; selection and refinement receive seven, including
+all three unchanged voice examples. The canonical paired-v1 format remains intact;
+`brussels-voice-extension-v1` isolates browser backups from older editorial clients
+that cannot validate these contexts. No old choices or training updates transfer.
+
+Historical pilot baselines are pinned programme/image artifacts, not assumed exact
+fresh regenerations. Replay checks their original bytes and records a fresh-render
+hash separately; only the newly authored studies/developments/probe are counted
+as exact replay checks. New generated candidates are never exempted from exact
+replay. The Kapelserre baseline exhibited tiny decoded pixel drift (7–11 pixels,
+maximum channel delta 3/255 in two comparisons); its saved original is unchanged.
+
+## Private return edit: from comparisons to an actual draft
+
+The workshop can now prepare a small read-only editorial draft using the exact
+versions comparatively preferred for Mettewie, Kapelserre and Solvay. This is not
+a keeper decision or publication permission, and the owner has not judged the
+three together. Haerens remains outside this edit while unrated.
+
+```sh
+node experiments/paint-brussels/return-edit.mjs
+node experiments/paint-brussels/return-edit.mjs --verify
+```
+
+Preparation requires current explicit single-painting choices in the real ledgers
+and refuses to overwrite an existing draft. It copies native 600px PNGs and source
+JPEGs unchanged—no re-render, crop or invented upscaled detail. Generated captions
+are factual editorial drafts with source credits, not an invented first-person
+artist statement or new architectural history.
+
+The existing private server exposes `/return-edit.html`, `/return-edit.css` and a
+native-asset download at `/return-edit.zip`. It exposes no draft audit, raw review
+notes, prompts or programme files through those routes. The archive is an explicit
+allowlist of image, caption, credit and README files; the private preview/audit are
+not included. Nothing is sent to Instagram or the public photo site.
+
+Output is ignored under `local/paint-brussels/return-edit/`. Verification binds
+latest per-pair choices, source/programme/render hashes, every copied file and
+exact ZIP members. A later change of preference makes this snapshot stale, rather
+than silently rewriting it. Final collection selection, caption voice and any
+publication still require the owner's editorial decision.

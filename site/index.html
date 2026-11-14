@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <meta name="description" content="A personal portrait of Brussels through its architecture. Photographs by Juan Benjumea: ordinary corners, extraordinary facades, and everything in between.">
+  <meta property="og:title" content="Buildings of Brussels — photographs by Juan Benjumea">
+  <meta property="og:description" content="An ongoing affection for a city, one building at a time.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/images/@@COVER@@-1600.webp">
+  <title>Buildings of Brussels — photographs by Juan Benjumea</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#photographs">Skip to photographs</a>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Buildings of Brussels, home">buildings<br>of brussels<span class="wordmark-dot">.</span></a>
+    <span class="masthead-note">A photographic affection<br>by Juan Benjumea</span>
+    <nav aria-label="Main"><a href="#photographs">Photographs <span aria-hidden="true">↘</span></a><a href="#about">About</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Bruxelles · Brussel · Brussels</p>
+      <div class="intro-row"><h1 id="intro-title">Brussels,<br>looked at closely.</h1>
+        <div class="intro-aside"><span class="cross" aria-hidden="true">✳</span><p>Grand facades. Quiet corners.<br>The ones you walk past.<br>The ones you look up for.</p><p>A personal collection of Brussels<br>and the buildings that make it.</p><a href="#photographs">Take a look around <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+    <section id="photographs" class="collection" aria-labelledby="collection-title">
+      <div class="collection-bar"><h2 id="collection-title">The photographs</h2><span class="collection-count">@@COUNT@@ photographs · one city</span></div>
+      <div class="tools" hidden>
+        <div class="collection-switch" role="group" aria-label="Photograph collection"><button type="button" id="selected" aria-pressed="true">A selection <span>@@SELECTED@@</span></button><button type="button" id="archive" aria-pressed="false">The full archive <span>@@COUNT@@</span></button></div>
+        <search><label class="sr-only" for="search">Search photographs and original captions</label><input id="search" type="search" placeholder="A street, a building, an architect…" autocomplete="off"><span aria-hidden="true">⌕</span></search>
+      </div>
+      <p id="results" class="sr-only" role="status" aria-live="polite"></p>
+      <ul class="photographs">@@PHOTOS@@</ul>
+      <div id="empty" hidden><h3>No photographs found.</h3><p>Try another street, building or architect.</p><button type="button" id="clear-search">Clear search</button></div>
+      <button type="button" class="archive-link" id="show-all" hidden>There is more to this city. <span>Explore all @@COUNT@@ photographs ↗</span></button>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title"><p class="eyebrow">Behind the photographs</p><div><h2 id="about-title">Not a guide to the city.<br>A love of looking at it.</h2><p>I'm Juan Benjumea. Buildings of Brussels began with a camera, walks around the city, and a habit of looking up.</p><p>Art Nouveau beside an ordinary apartment block. A curved balcony, a tiled facade, a corner caught in the right light. This is my collection of the architecture that makes Brussels feel like Brussels.</p><p>Photography is where it started. Painting and other visual experiments are another way of looking. For now, this is a place for the photographs.</p><a href="https://buildingsofbrussels.tumblr.com/">Visit the original photographic journal ↗</a></div></section>
+  </main>
+  <footer><a class="wordmark" href="#">buildings of brussels<span class="wordmark-dot">.</span></a><p>Photographs © Juan Benjumea<br>A city, still being looked at.</p><a href="#photographs">Back to the photographs ↑</a></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title" closedby="any">
+    <div class="viewer-toolbar"><span id="viewer-position"></span><form method="dialog"><button autofocus aria-label="Close photograph">Close <span aria-hidden="true">×</span></button></form></div>
+    <figure class="viewer-figure"><div class="viewer-image-wrap"><img id="viewer-image" alt=""><p id="image-error" hidden>This photograph could not load. <a id="image-fallback">Open the image directly ↗</a></p></div><figcaption><h2 id="viewer-title"></h2><p id="viewer-caption"></p><p class="caption-note">Original archive caption · Photograph by Juan Benjumea</p></figcaption></figure>
+    <div class="viewer-navigation"><button type="button" id="previous">← Previous</button><span>Take your time.</span><button type="button" id="next">Next →</button></div>
+  </dialog>
+</body>
+</html>

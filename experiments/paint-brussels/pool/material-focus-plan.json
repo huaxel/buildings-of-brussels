@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "sourceIds": ["s-154176306769", "s-157537942549", "s-153789104309"],
+  "treatments": [
+    {"id":"material-form-led","name":"Form-led paint","direction":"Construct light and turning planes with short, broad, loaded opaque strokes and overlapping shaped patches. On curved forms, let changes in stroke orientation and warm/cool value turn the volume; on flat forms, use confidently grouped planes. Avoid a pristine flat polygon subsequently covered in fine parallel lines. Preserve the distinctive silhouette and a few defining architectural anchors. Do not add texture everywhere."},
+    {"id":"material-edge-economy","name":"Lost-and-found edges","direction":"Make an economical painting of purposeful opaque paint masses, then a few carefully placed dark and light anchors. Vary the boundary between adjacent masses: some edges found, others merged or interrupted. Let secondary glazing and foliage remain quiet. Preserve the building's specific massing, projecting bays and roof gestures; economy must not flatten curves into a generic box. Avoid universal striping and decorative scratch veils."}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "thesis": "Warm inhabited places against a cold city",
+  "medium": "ink-wash",
+  "subjects": [
+    {
+      "id": "ackermans",
+      "title": "Ets. Ackermans",
+      "post": "https://buildingsofbrussels.tumblr.com/post/162253721064",
+      "image": "https://64.media.tumblr.com/ebb07baeb21f3291592ada9c51e59b90/tumblr_os4kbxNF101vensaeo1_1280.jpg",
+      "sha256": "1182052ee9557ab99b51bde5aa176f3f5a4e2ec39262c5c6047212ba4909fba8",
+      "pixels": 1080,
+      "role": "development"
+    },
+    {
+      "id": "mettewie",
+      "title": "Louis Mettewielaan 272",
+      "post": "https://buildingsofbrussels.tumblr.com/post/161963928459",
+      "image": "https://64.media.tumblr.com/7961bde75e86a7da0250cebce0792e84/tumblr_orqu2gOyAI1vensaeo1_1280.jpg",
+      "sha256": "2347918b9aad2247a7fc6d388151ef9025b270f95a7a3493e977aaa72d06546d",
+      "pixels": 1080,
+      "role": "development"
+    },
+    {
+      "id": "s-152390667214",
+      "title": "Euroclear building, Kruidtuinlaan, Noordwijk, Sint-Joost-ten-Node",
+      "post": "https://buildingsofbrussels.tumblr.com/post/152390667214",
+      "image": "https://64.media.tumblr.com/297267f125cf90bd72f5d4b779bb1032/tumblr_ofq0h5XIeg1vensaeo1_1280.jpg",
+      "sha256": "09848c2492fc8a4f4e333e9d22dbbdbb8de1d0adaab3a2bad7f8ad21c0ad8bdd",
+      "pixels": 1080,
+      "role": "withheld-transfer"
+    }
+  ],
+  "plannedRequests": 10,
+  "requestBudget": 12,
+  "stages": 3,
+  "freezeAfterDevelopmentSubjects": 2,
+  "evaluation": "Three distinct compositions that belong together, are worth keeping, and retain each building. Third photograph excluded from all development/reflection requests; this is notebook-level withholding, not foundation-model novelty or a population benchmark."
+}

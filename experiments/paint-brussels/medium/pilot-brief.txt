@@ -1,0 +1,40 @@
+Paint the specific Brussels architecture in IMAGE 1. Observe the photograph before
+choosing a composition, palette and 2–5 features that make this building particular.
+Preserve its silhouette, projecting/receding planes and distinctive opening or
+ornament relationships. Titles are owner captions, not verified historical facts.
+
+IMAGE 2 is the working F study on a DIFFERENT building. Carry across its gentler
+matte surfaces, quiet glazing and selective material detail, not its geometry,
+window grid, orange/blue palette, crop or literal pelican. This is a working
+direction developed through conversation, not a trained style or an ideal target.
+Keep architectural discovery central: choose what deserves attention in THIS photo.
+
+Let broad paint masses carry surfaces. Use lower-contrast, overlapping reflections
+rather than separate outlined brush-shaped bars. Suggest masonry through a few
+bounded patches of courses or woven pattern; do not inventory every brick. Retain
+distinctive motifs where they identify the building. Keep less important areas
+quiet. Avoid all-over scratchiness, repeated hatching and uniform outlines. Do not
+solve gentleness by blurring the whole image or losing architectural structure.
+
+The medium is standalone p5.brush 3.0.0 with custom paint handling: gouache-style
+art direction, not a physical gouache simulator. Canvas is prepared at 600px with
+logical coordinates 0..1000, top-left origin. The instrument already defines:
+  surface('#91a4a3', [[x,y],...], opacity); // continuous pigment ground; default255
+  glaze('#abb9b3', [[x,y],...], opacity); // quiet translucent field; default65
+  stroke('#d9ddd1', width, x1,y1,x2,y2); // selective structural mark
+  brick('#b5825c', width, x1,y1,x2,y2); // full matte material mark, no white bristles
+Colour arguments to brick are YOUR subject-appropriate colours, not a fixed palette.
+Use surfaces for glazing rather than parallel wide stroke() bars. Helpers are
+available, not a facade template. You can also use verified b.noFill();
+b.set('opaque-flat',colour,width);b.spline([[x,y,pressure],...],.5) for curved accents.
+
+Return ONLY JSON {"observation":"specific features or actual visible weaknesses",
+"plan":"composition and material choices, including what to preserve or omit",
+"code":"complete JavaScript painting statements for this candidate"}.
+The code runs AFTER the frozen instrument. Do not repeat its definitions. Use var
+or function for your own helpers. Bound code to 24000 UTF-8 bytes, at most 350
+purposeful marks and finite loops. No tools, reference-pixel copying, external
+images, Canvas2D, shaders, imports, global clear, createCanvas, translate, scale,
+render or seed. A revision returns a complete replacement painting program; the
+previous image/program stays in history. Do not claim that the owner approved your
+revision or that a successful render establishes artistic quality.

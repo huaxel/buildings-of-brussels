@@ -1,8 +1,21 @@
-# Research focus
+# Three Ages — preserved research focus
 
-**Primary question:** can reviewers reproducibly distinguish visible facade evidence from documented construction phases, while identifying images that cannot support a building-specific claim?
+**Status — 2026-11-11:** the repository is now the **Buildings of Brussels workshop**:
+a place to make and share photographs, paintings and other visual work about
+Brussels architecture. Its current creative focus and next steps are in the
+[root README](../README.md#creative-focus). Reactivating the existing Instagram
+account does not depend on completing this research programme.
 
-This is a prerequisite for the approved facade-first modelling programme, not a change to its targets.
+The questions, results and safeguards below are preserved for the Three Ages
+research track. They are not the workshop's active roadmap. Research may support
+architectural context when useful; it does not gate creative work or imply that
+annotation, corpus expansion or training should resume. Existing evidence and
+review records remain unchanged.
+
+**Research question:** can reviewers reproducibly distinguish visible facade evidence from documented construction phases, while identifying images that cannot support a building-specific claim?
+
+Within that research track, this is a prerequisite for the facade-first modelling
+programme; its targets and evidence standards remain unchanged.
 
 ## What this means
 
@@ -13,7 +26,7 @@ This is a prerequisite for the approved facade-first modelling programme, not a 
 
 These are separate claims. A Baroque-looking facade can contain nineteenth-century replacement fabric; stable aerial appearance cannot establish structural continuity.
 
-## Active gate
+## Research gate before further modelling
 
 Validate the meaning of existing reviews before expanding labels or fitting a model against reviewed visual-style targets:
 

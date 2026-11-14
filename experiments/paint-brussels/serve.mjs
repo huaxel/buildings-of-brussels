@@ -14,6 +14,9 @@ const assets=new Map([
   ['/', ['index.html','text/html; charset=utf-8']],
   ['/index.html',['index.html','text/html; charset=utf-8']],
   ['/directions.html',['directions.html','text/html; charset=utf-8']],
+  ['/return-edit.html',['../../local/paint-brussels/return-edit/index.html','text/html; charset=utf-8']],
+  ['/return-edit.css',['../../local/paint-brussels/return-edit/view.css','text/css']],
+  ['/return-edit.zip',['../../local/paint-brussels/return-edit/share-draft.zip','application/zip','attachment; filename="buildings-of-brussels-private-draft.zip"']],
   ['/directions.css',['directions.css','text/css']],
   ['/hybrid.css',['hybrid.css','text/css']],
   ['/directions.mjs',['directions.mjs','text/javascript']],
@@ -25,6 +28,12 @@ const assets=new Map([
   ['/explore.html',['pool/explore.html','text/html; charset=utf-8']],
   ['/explore.css',['pool/explore.css','text/css']],
   ['/explore.mjs',['pool/explore.mjs','text/javascript']],
+  ['/triptych.html',['medium/triptych.html','text/html; charset=utf-8']],
+  ['/triptych.css',['medium/triptych.css','text/css']],
+  ['/triptych.mjs',['medium/triptych-ui.mjs','text/javascript']],
+  ['/medium/editorial-contract.mjs',['medium/editorial-contract.mjs','text/javascript']],
+  ['/medium/skyline-contract.mjs',['medium/skyline-contract.mjs','text/javascript']],
+  ['/medium/triptych-contract.mjs',['medium/triptych-contract.mjs','text/javascript']],
   ['/taste.html',['pool/taste.html','text/html; charset=utf-8']],
   ['/taste.css',['pool/taste.css','text/css']],
   ['/taste.mjs',['pool/taste.mjs','text/javascript']],
@@ -55,7 +64,7 @@ export async function startServer({port=0, host='127.0.0.1',reviewRoot=DEFAULT_R
       if(!entry){res.writeHead(404);res.end('Not found');return;}
       const content=await readFile(path.join(base,entry[0]));
       if(entry[3]&&createHash('sha256').update(content).digest('hex')!==entry[3])throw Error('Pool artifact fingerprint mismatch');
-      const connections=['batch.html','pool/taste.html','pool/explore.html'].includes(entry[0])?"'self'":"'none'";
+      const connections=['batch.html','pool/taste.html','pool/explore.html','medium/triptych.html'].includes(entry[0])?"'self'":"'none'";
       if(entry[2])res.setHeader('Content-Disposition',entry[2]);
       res.writeHead(200,{'Content-Type':entry[1], 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
         'Content-Security-Policy':`default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src ${connections}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`});
