@@ -674,10 +674,10 @@ def attributes_from_start_tag(tag_text: str) -> dict[str, str]:
 
     HTML5 decodes a named reference in an attribute value only when the whole
     name is an entity, and never when it is followed by `=`. `html.parser` used
-    the looser text rule before CPython 3.11, so a URL such as
-    `/index.php?street=10601002&section=buildings` lost its `&s` to `§` on 3.10.
-    Reading the tag's own text puts every interpreter on the same rule. A
-    repeated attribute keeps its last value, as the parser's list did.
+    the looser text rule until CPython 3.13, so a URL such as
+    `/index.php?street=10601002&section=buildings` lost its `&s` to `§` on 3.10
+    and 3.12. Reading the tag's own text puts every interpreter on the same
+    rule. A repeated attribute keeps its last value, as the parser's list did.
     """
     opening = START_TAG_NAME_RE.match(tag_text)
     body = tag_text[opening.end():] if opening else tag_text
