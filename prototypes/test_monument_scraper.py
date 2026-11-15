@@ -1043,6 +1043,27 @@ def test_no_titled_section_is_silently_dropped(module) -> None:
     assert "Une section qui n'existe pas" not in labels
 
 
+def test_attribute_entities_follow_the_html5_rule(module) -> None:
+    """Attribute values decode as HTML5 does, whatever interpreter parses them.
+
+    `/index.php?street=10601002&section=buildings` carries a bare ampersand, not
+    a character reference: an attribute decodes a named reference only when the
+    whole name is an entity, and never when `=` follows it. CPython 3.10's parser
+    applied the looser *text* rule and turned `&s` into `§`, which is why the DOM
+    is built from the tag's own source text instead of the parser's values.
+    """
+    root = module.parse_dom(
+        "<a href='/s?street=1&section=buildings' title=\"&amp; &sect; &copy 2026\""
+        " data-ref='&amp='>x</a><img alt=&amp; width=12>"
+    )
+    anchor = module.find(root, tag="a")
+    assert anchor.attrs["href"] == "/s?street=1&section=buildings"
+    assert anchor.attrs["title"] == "& § © 2026"
+    assert anchor.attrs["data-ref"] == "&amp=", "a reference before `=` stays literal"
+    image = module.find(root, tag="img")
+    assert (image.attrs["alt"], image.attrs["width"]) == ("&", "12")
+
+
 def test_two_pictures_sharing_a_basename_are_both_kept(module) -> None:
     """The source serves some photographs twice, and both must survive.
 
@@ -2761,6 +2782,7 @@ def main() -> None:
         test_corpus_summary,
         test_caption_year_coverage,
         test_no_titled_section_is_silently_dropped,
+        test_attribute_entities_follow_the_html5_rule,
         test_manifest_rewrite_preserves_the_derivation_record,
         test_two_pictures_sharing_a_basename_are_both_kept,
         test_coordinate_cross_check,

@@ -66,7 +66,8 @@ import sys
 import time
 import unicodedata
 from datetime import datetime, timezone
-from html import escape
+from html import escape, unescape
+from html.entities import html5 as html5_entities
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -643,6 +644,57 @@ class Element:
         return f"<{self.tag} {dict(self.attrs)}>"
 
 
+# In an attribute value a named reference decodes only when the whole name is
+# one; a reference followed by `=` stays literal.
+ATTR_CHARREF_RE = re.compile(r"&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*)[;=]?")
+START_TAG_NAME_RE = re.compile(r"<[^\s/>]*")
+ATTRIBUTE_RE = re.compile(
+    r"""[\s/]*(?P<name>[^\s/>=]+)
+        (?:\s*=\s*(?P<value>"[^"]*"|'[^']*'|[^\s>]*))?""",
+    re.X,
+)
+
+
+def unescape_attribute(value: str) -> str:
+    """Apply the attribute-value entity rule to one captured value."""
+
+    def replace(match: re.Match[str]) -> str:
+        reference = match.group(0)
+        if reference.startswith("&#"):
+            return unescape(reference)
+        if not reference.endswith("=") and reference[1:] in html5_entities:
+            return unescape(reference)
+        return reference
+
+    return ATTR_CHARREF_RE.sub(replace, value)
+
+
+def attributes_from_start_tag(tag_text: str) -> dict[str, str]:
+    """A start tag's attributes, decoded once from its source text.
+
+    HTML5 decodes a named reference in an attribute value only when the whole
+    name is an entity, and never when it is followed by `=`. `html.parser` used
+    the looser text rule before CPython 3.11, so a URL such as
+    `/index.php?street=10601002&section=buildings` lost its `&s` to `§` on 3.10.
+    Reading the tag's own text puts every interpreter on the same rule. A
+    repeated attribute keeps its last value, as the parser's list did.
+    """
+    opening = START_TAG_NAME_RE.match(tag_text)
+    body = tag_text[opening.end():] if opening else tag_text
+    attributes: dict[str, str] = {}
+    position = 0
+    while position < len(body):
+        match = ATTRIBUTE_RE.match(body, position)
+        if match is None or match.end() == position:
+            break
+        value = match.group("value") or ""
+        if value[:1] == value[-1:] and value[:1] in ("'", '"'):
+            value = value[1:-1]
+        attributes[match.group("name").lower()] = unescape_attribute(value)
+        position = match.end()
+    return attributes
+
+
 class DomBuilder(HTMLParser):
     """Builds a tree, tolerating the inventory's unclosed <p> and <div> tags."""
 
@@ -652,13 +704,13 @@ class DomBuilder(HTMLParser):
         self._stack = [self.root]
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        element = Element(tag, {k: (v or "") for k, v in attrs}, self._stack[-1])
+        element = Element(tag, self.attributes(), self._stack[-1])
         self._stack[-1].children.append(element)
         if tag not in VOID_TAGS:
             self._stack.append(element)
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        element = Element(tag, {k: (v or "") for k, v in attrs}, self._stack[-1])
+        element = Element(tag, self.attributes(), self._stack[-1])
         self._stack[-1].children.append(element)
 
     def handle_endtag(self, tag: str) -> None:
@@ -669,6 +721,10 @@ class DomBuilder(HTMLParser):
 
     def handle_data(self, data: str) -> None:
         self._stack[-1].children.append(data)
+
+    def attributes(self) -> dict[str, str]:
+        """The attributes of the tag being handled, from its source text."""
+        return attributes_from_start_tag(self.get_starttag_text() or "")
 
 
 def parse_dom(html_text: str) -> Element:
