@@ -1,0 +1,23 @@
+{
+  "medium": "ink-wash",
+  "programSha256": "950bb6ff872f483c854c4af37c0e945b1c1ae0a43d7a55806dcd4f079453e6bf",
+  "width": 600,
+  "height": 600,
+  "network": "none",
+  "gpu": "none; CPU/software rendering",
+  "referencePixelsMounted": false,
+  "stderr": "",
+  "parentProgramSha256": "bb0742b54c1195449434c25253dbb20a8e1799816d31bfb3562077bc0e5ddcb0",
+  "parentRenderSha256": "fbed3db3a19aaec41094de501c1244f7294703b7c02b9317c22a504431bcd97a",
+  "sourceSha256": "9f0f9a44cb2edac0a1ca9430d0f16b3c05bdc40aa1f980febb32cd9c283f232d",
+  "handlingSha256": "303cc3e039e32a86bbef8a406ac0d3e4f2ec750a9c65c008882af894df5c2cad",
+  "ownerFeedback": "Refine the remaining repetitive marks, keeping everything else",
+  "approved": false,
+  "method": "Replace regularly scalloped pigment ribbons with asymmetric overlapping masses; retain the pigment palette, gentle handling and all architectural drawing statements. Masked onto masonry-03 to preserve all other pixels, including window pigment and railings.",
+  "rawRenderSha256": "094a3b7f72de3367dbed48ace1b96c4fd58e83115ef1cd3bfd6d7f36faa1e40a",
+  "renderSha256": "45815b474495ac95fbd388993c2ce905d0b6dfa36408be86bc3af8deb9137055",
+  "maskSha256": "891946ade7b46851d51fbcf369bc8c98fef6ed09d453e0638f65a4a90634d807",
+  "compositorSha256": "52a838e30a917b5c86ab1c69b8fbe2ebbb1eb771f2d8991510651237be0db871",
+  "changedPixels": 30997,
+  "unchangedOutsideMasonryMask": true
+}
