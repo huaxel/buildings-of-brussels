@@ -5,8 +5,8 @@ synopsis: "Three Ages OCaml/Bonsai evidence-review slice"
 maintainer: "Three Ages project"
 authors: ["Three Ages contributors"]
 license: "LicenseRef-NOASSERTION"
-homepage: "https://github.com/huaxel/three-ages"
-bug-reports: "https://github.com/huaxel/three-ages/issues"
+homepage: "https://github.com/huaxel/buildings-of-brussels"
+bug-reports: "https://github.com/huaxel/buildings-of-brussels/issues"
 
 build: [
   ["dune" "build" "main.bc.js"]
