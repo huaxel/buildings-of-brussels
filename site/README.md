@@ -59,6 +59,7 @@ choose a private bind address with Wrangler's `--ip` option.
 ## Verify
 
 ```sh
+# Requires Pillow (prototypes/requirements.txt) on the python3 you invoke.
 python3 -m unittest discover -s site -p 'test_*.py'
 # Uses the workshop's existing Playwright dev dependency and installed Chromium:
 node site/check-browser.mjs http://127.0.0.1:48748
